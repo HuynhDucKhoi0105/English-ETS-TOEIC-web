@@ -1,7 +1,7 @@
 {
   "name": "english-ets-toeic-web",
   "private": true,
-  "description": "English Lab — TOEIC 800+ & IT: web học TOEIC một trang + API đồng bộ tiến độ (MongoDB)",
+  "description": "Web ôn TOEIC Reading (Part 5-7) trong 7 ngày + API đồng bộ tiến độ (MongoDB)",
   "dependencies": {
     "mongodb": "^6.10.0"
   }
