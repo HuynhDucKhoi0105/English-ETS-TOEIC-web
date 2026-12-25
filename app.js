@@ -1,5 +1,5 @@
 'use strict';
-const D=window.DATA, M=window.MORE;
+const D=window.DATA, M=window.MORE, N=window.NOTES;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[(.+?)\]\]/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
@@ -52,16 +52,17 @@ const Fam=(id,from,n)=>({id,k:'fam',from,n,name:`Họ từ (word form): ${n} câ
 const Mix=(id,from,n)=>({id,k:'mix',from,n,name:`Cụm cố định & từ dễ nhầm: ${n} câu`});
 const Para=(id,from,n)=>({id,k:'para',from,n,name:`Từ đồng nghĩa (Part 7): ${n} câu`});
 const Mock=(id,test,opt)=>({id,k:'mock',test,opt,name:`Thi thử Reading đủ 100 câu · 75 phút (đề ${test.slice(1)})`});
+const Nt=id=>({id:'note_'+id,k:'note',ref:id,name:'Hiểu gốc: '+N.find(n=>n.id===id).title});
 const PLAN=[
- {t:'Đo trình độ + nền móng',tasks:[{id:'diag',k:'diag',name:'Kiểm tra đầu vào: 30 câu Part 5 (10 phút)'},...Ls('wordform','tense','art'),...Pk(1,5),Fam('fam1',0,20),P5(25,['wordform','tense','art'],'p5_1')]},
- {t:'Giới từ, liên từ, chủ vị, bị động',tasks:[...Ls('prep','conj','agree','passive'),...Pk(6,11),Mix('mix1',0,20),P5(40,['prep','conj','agree','passive'],'p5_2'),Rd('rd2',['rp6_1','rp6_2','p7_single_01','p7_single_02'],'Đọc: 2 bài Part 6 + 2 bài Part 7'),Rd('rd2b',['p6_01','p6_02'],'Đọc thêm: 2 bài Part 6')]},
- {t:'Câu điều kiện, quan hệ, V-ing/To V',tasks:[...Ls('cond','rel','ger','comp','modal'),...Pk(12,17),Fam('fam2',20,20),P5(40,['cond','rel','ger','comp','modal'],'p5_3'),Rev(20,['prep','conj','tense','passive'],'rev3'),Rd('rd3',['p6_03','p7_single_03','p7_single_04','p7_single_05'],'Đọc: 1 bài Part 6 + 3 bài Part 7')]},
- {t:'Bẫy nâng cao + từ đồng nghĩa',tasks:[...Ls('np','colloc','part','inv','subj','reduce'),...Pk(18,23),Para('para1',0,30),P5(40,['np','colloc','part','inv','subj','reduce','vocab'],'p5_4'),Rd('rd4',['p6_04','rp6_3','p7_single_06','rp7s_1','rp7s_2','p7_double_01'],'Đọc: 2 bài Part 6 + 4 bài Part 7')]},
- {t:'Hoàn tất ngữ pháp, tăng tốc Part 7',tasks:[...Ls('pair','nclause','ever','caus'),...Pk(24,28),Mix('mix2',20,20),Para('para2',30,30),Fam('fam3',40,20),P5(40,['pair','nclause','ever','caus','pron','vocab'],'p5_5'),Rd('rd5',['rp6_4','rp7s_3','rp7s_4','rp7s_5','p7_double_02','rp7d_1'],'Đọc: 1 bài Part 6 + 5 bài Part 7')]},
+ {t:'Đo trình độ + nền móng',tasks:[{id:'diag',k:'diag',name:'Kiểm tra đầu vào: 30 câu Part 5 (10 phút)'},Nt('roots'),Nt('other'),...Ls('wordform','tense','art'),...Pk(1,5),Fam('fam1',0,20),P5(25,['wordform','tense','art'],'p5_1')]},
+ {t:'Giới từ, liên từ, chủ vị, bị động',tasks:[Nt('inonat'),...Ls('prep','conj','agree','passive'),...Pk(6,11),Mix('mix1',0,20),P5(40,['prep','conj','agree','passive'],'p5_2'),Rd('rd2',['rp6_1','rp6_2','p7_single_01','p7_single_02'],'Đọc: 2 bài Part 6 + 2 bài Part 7'),Rd('rd2b',['p6_01','p6_02'],'Đọc thêm: 2 bài Part 6')]},
+ {t:'Câu điều kiện, quan hệ, V-ing/To V',tasks:[Nt('ing-to'),...Ls('cond','rel','ger','comp','modal'),...Pk(12,17),Fam('fam2',20,20),P5(40,['cond','rel','ger','comp','modal'],'p5_3'),Rev(20,['prep','conj','tense','passive'],'rev3'),Rd('rd3',['p6_03','p7_single_03','p7_single_04','p7_single_05'],'Đọc: 1 bài Part 6 + 3 bài Part 7')]},
+ {t:'Bẫy nâng cao + từ đồng nghĩa',tasks:[Nt('phrases'),...Ls('np','colloc','part','inv','subj','reduce'),...Pk(18,23),Para('para1',0,30),P5(40,['np','colloc','part','inv','subj','reduce','vocab'],'p5_4'),Rd('rd4',['p6_04','rp6_3','p7_single_06','rp7s_1','rp7s_2','p7_double_01'],'Đọc: 2 bài Part 6 + 4 bài Part 7')]},
+ {t:'Hoàn tất ngữ pháp, tăng tốc Part 7',tasks:[Nt('idioms'),...Ls('pair','nclause','ever','caus'),...Pk(24,28),Mix('mix2',20,20),Para('para2',30,30),Fam('fam3',40,20),P5(40,['pair','nclause','ever','caus','pron','vocab'],'p5_5'),Rd('rd5',['rp6_4','rp7s_3','rp7s_4','rp7s_5','p7_double_02','rp7d_1'],'Đọc: 1 bài Part 6 + 5 bài Part 7')]},
  {t:'Thi thử + sửa lỗi',tasks:[...Ls('timecl','advpos','prepphr'),...Pk(29,32),Mock('mock2','t2'),{id:'err6',k:'err',name:'Làm lại hết câu trong Sổ lỗi sai'},Para('para3',60,17)]},
  {t:'Chốt sổ trước ngày thi',tasks:[{id:'err7',k:'err',name:'Sổ lỗi sai: dọn sạch'},{id:'weak7',k:'weak',name:'Ôn từ đến hạn và từ hay quên'},Rd('rd7',['rp7d_2','rp7t_1','rp7t_2','rp7t_3'],'Đọc: 4 bài Part 7 đoạn đôi/ba'),Rev(30,['wordform','prep','conj','tense','vocab'],'rev7'),Mock('mock3','t3',true)]}
 ];
-const NEED={p5:70,rev:80,fam:70,mix:70,para:70,read:70,pack:80,lesson:70};
+const NEED={p5:70,rev:80,fam:70,mix:70,para:70,read:70,pack:80,lesson:70,note:70};
 const isDone=id=>!!S.done[id]?.ok;
 const dayDone=i=>PLAN[i].tasks.every(t=>t.opt||isDone(t.id));
 const isOpen=i=>i===0||!!S.unlock[i]||dayDone(i-1);
@@ -81,7 +82,7 @@ function record(key,right){
 function srs(id,right){const r=S.srs[id]||{b:0};r.b=right?Math.min(r.b+1,5):0;r.due=day0()+[0,1,2,4,7,14][r.b];S.srs[id]=r}
 
 /* ---------- tạo câu hỏi ---------- */
-const remix=it=>it.type!=='type'&&/^(fam|mix|para|w):/.test(it.key||'')?mixed(it):it; // câu Part 5/đọc giữ nguyên thứ tự vì lời giải ghi (A)(B)(C)(D)
+const remix=it=>it.type!=='type'&&/^(fam|mix|para|w|n):/.test(it.key||'')?mixed(it):it; // câu Part 5/đọc giữ nguyên thứ tự vì lời giải ghi (A)(B)(C)(D)
 const fromQ=(q,key)=>({key,q:q.q,o:q.o,a:q.a,e:q.e,tr:q.tr,topic:q.t});
 const mixed=it=>{const idx=shuffle(it.o.map((_,i)=>i));return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}};
 function famItem(i){const f=M.fam[i],names=['danh từ','động từ','tính từ','trạng từ'],
@@ -107,9 +108,12 @@ function fillItem(v){
   return {key:'w:'+v.id,vid:v.id,type:'type',ans:m[0],q:v.ex.replace(m[0],'______')+`\n\n${v.exvi||''}\nGợi ý: ${v.vi} · bắt đầu bằng "${m[0][0]}" · ${m[0].length} chữ cái`,e:vocabInfo(v)};
 }
 function lessonItems(l){return [...l.steps.flatMap(s=>s.checks||[]).map((c,i)=>mixed({key:`l:${l.id}:c:${i}`,...c})),...l.easy.map((c,i)=>mixed({key:`l:${l.id}:e:${i}`,...c}))]}
+const noteItem=(n,i)=>{const [q,o,a,e]=n.quiz[i];return mixed({key:`n:${n.id}:${i}`,q,o,a,e})};
+const noteItems=n=>n.quiz.map((_,i)=>noteItem(n,i));
 function itemByKey(key){
   const [k,a,b,c]=key.split(':');
   if(k==='q'){const q=QZ.get(a)||TQ.get(a);return q&&fromQ(q,key)}
+  if(k==='n'){const n=N.find(x=>x.id===a);return n&&n.quiz[b]&&noteItem(n,+b)}
   if(k==='fam')return M.fam[a]&&famItem(+a);
   if(k==='mix')return M.mix[a]&&mixItem(+a);
   if(k==='para')return M.para[a]&&paraItem(+a);
@@ -125,7 +129,7 @@ function pickP5(n,topics){
 
 /* ---------- giao diện ---------- */
 let view='home', arg=null, run=null, tick=null;
-const NAV=[['home','🗓 Lộ trình'],['vocab','🔤 Từ vựng'],['grammar','📐 Ngữ pháp'],['practice','✍️ Luyện Part 5'],['reading','📄 Part 6–7'],['mock','⏱ Thi thử'],['errors','❗ Sổ lỗi'],['guide','📎 Cẩm nang'],['account','👤 Tài khoản']];
+const NAV=[['home','🗓 Lộ trình'],['notes','💡 Hiểu gốc'],['vocab','🔤 Từ vựng'],['grammar','📐 Ngữ pháp'],['practice','✍️ Luyện Part 5'],['reading','📄 Part 6–7'],['mock','⏱ Thi thử'],['errors','❗ Sổ lỗi'],['guide','📎 Cẩm nang'],['account','👤 Tài khoản']];
 function go(v,a=null){if(run?.exam&&!run.over&&!confirm('Đang thi. Thoát sẽ mất bài làm, bạn chắc chứ?'))return;clearInterval(tick);run=null;view=v;arg=a;draw();scrollTo(0,0)}
 function draw(){
   const left=dnum(S.exam)-day0();
@@ -153,6 +157,7 @@ function unlockDay(i){const r=prompt('Vì sao bạn muốn bỏ qua ngày trư�
 function startTask(i,j){
   const t=PLAN[i].tasks[j];
   if(t.k==='diag')return startExam({title:'Kiểm tra đầu vào',minutes:10,blocks:[{qs:D.tests[0].R.p5.map(q=>fromQ(q,'q:'+q.id))}],task:t});
+  if(t.k==='note')return go('note',{id:t.ref,task:t});
   if(t.k==='lesson')return go('lesson',{id:t.ref,task:t});
   if(t.k==='pack')return go('pack',{id:t.ref,task:t});
   if(t.k==='p5')return quiz(t.name,pickP5(t.n,t.topics),t);
@@ -248,6 +253,12 @@ function weak(task){
   if(!ids.length){alert('Chưa có từ đến hạn.');if(task){mark(task,1,1);draw()}return}
   quiz('Ôn từ vựng',shuffle(ids.map(id=>Math.random()<.5?fillItem(VOC.get(id)):meanItem(VOC.get(id)))),null,{requeue:true,noTimer:true,then:(a,b,w)=>{if(task)mark(task,a,b,true);result('Ôn từ vựng',a,b,null,w)}});
 }
+
+/* ---------- hiểu gốc ---------- */
+V.notes=()=>`<div class="card"><h1>Hiểu gốc</h1><p class="mut">Giải thích bằng logic và gốc từ, đọc xong làm bài ngay.</p></div><div class="grid">${N.map(n=>`<div class="card"><h3>${esc(n.title)}</h3><p class="mut">${isDone('note_'+n.id)?`<span class="done">✓ ${S.done['note_'+n.id].best}%</span>`:n.quiz.length+' câu'}</p><button onclick="go('note',{id:'${n.id}',task:{id:'note_${n.id}',k:'note'}})">Học</button></div>`).join('')}</div>`;
+V.note=()=>{const n=N.find(x=>x.id===arg.id);
+  return `<h1>${esc(n.title)}</h1>${n.blocks.map(b=>`<div class="card"><h3>${esc(b.h)}</h3><p style="white-space:pre-wrap">${md(b.p)}</p>${(b.ex||[]).map(e=>`<p>▸ ${esc(e[0])}<br><span class="mut">${esc(e[1])}</span></p>`).join('')}</div>`).join('')}${n.src?`<p class="mut">Tham khảo: <a href="${esc(n.src[1])}" target="_blank" rel="noopener">${esc(n.src[0])}</a></p>`:''}<p><button class="pri" onclick="noteQuiz()">Làm bài ${n.quiz.length} câu</button></p>`};
+function noteQuiz(){const n=N.find(x=>x.id===arg.id);quiz(n.title,shuffle(noteItems(n)),arg.task,{noTimer:true})}
 
 /* ---------- ngữ pháp ---------- */
 V.grammar=()=>`<div class="card"><h1>Ngữ pháp Part 5–6</h1><p class="mut">${D.lessons.length} bài: quy tắc, ví dụ, cách nhận dạng, bẫy, rồi kiểm tra.</p></div><div class="grid">${D.lessons.map(l=>`<div class="card"><h3>${esc(l.title)}</h3><p class="mut">${isDone('les_'+l.id)?`<span class="done">✓ ${S.done['les_'+l.id].best}%</span>`:'Chưa xong'}</p><button onclick="go('lesson',{id:'${l.id}',task:{id:'les_${l.id}',k:'lesson'}})">Học</button></div>`).join('')}</div>`;

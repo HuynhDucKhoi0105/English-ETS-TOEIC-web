@@ -1,6 +1,6 @@
 // Service worker: mở app khi mất mạng. Ưu tiên bản mới từ mạng, lỗi mạng thì dùng bản đã lưu. Không bao giờ lưu /api.
-const C = 'toeic7-v1';
-const CORE = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'data-more.js', 'manifest.webmanifest', 'icon.svg'];
+const C = 'toeic7-v2';
+const CORE = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'data-more.js', 'data-notes.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
