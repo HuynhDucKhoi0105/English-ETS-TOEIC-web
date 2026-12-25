@@ -24,3 +24,5 @@ h1{font-size:22px;margin:6px 0}h2{font-size:18px;margin:22px 0 6px}h3{margin:4px
 .psg{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:55vh;overflow:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .tbl{overflow-x:auto}.word{font-size:26px;font-weight:800}.timer{font-variant-numeric:tabular-nums;font-weight:700}
+
+a{color:#4f7cff}

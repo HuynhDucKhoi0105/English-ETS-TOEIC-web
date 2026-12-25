@@ -255,9 +255,10 @@ function weak(task){
 }
 
 /* ---------- hiểu gốc ---------- */
-V.notes=()=>`<div class="card"><h1>Hiểu gốc</h1><p class="mut">Giải thích bằng logic và gốc từ, đọc xong làm bài ngay.</p></div><div class="grid">${N.map(n=>`<div class="card"><h3>${esc(n.title)}</h3><p class="mut">${isDone('note_'+n.id)?`<span class="done">✓ ${S.done['note_'+n.id].best}%</span>`:n.quiz.length+' câu'}</p><button onclick="go('note',{id:'${n.id}',task:{id:'note_${n.id}',k:'note'}})">Học</button></div>`).join('')}</div>`;
+const groups=()=>[...new Set(N.map(n=>n.g||'Tổng hợp'))];
+V.notes=()=>`<div class="card"><h1>Hiểu gốc</h1><p class="mut">${N.length} bài giải thích bằng logic và gốc từ, đọc xong làm bài ngay. Phần lớn tóm tắt từ video của thầy <a href="https://www.facebook.com/englishwithvincent" target="_blank" rel="noopener">Nguyễn Thắng (English with Vincent)</a>.</p></div>${groups().map(g=>`<h2>${g}</h2><div class="grid">${N.filter(n=>(n.g||'Tổng hợp')===g).map(n=>`<div class="card"><h3>${esc(n.title)}</h3><p class="mut">${isDone('note_'+n.id)?`<span class="done">✓ ${S.done['note_'+n.id].best}%</span>`:n.quiz.length+' câu'}</p><button onclick="go('note',{id:'${n.id}',task:{id:'note_${n.id}',k:'note'}})">Học</button></div>`).join('')}</div>`).join('')}`;
 V.note=()=>{const n=N.find(x=>x.id===arg.id);
-  return `<h1>${esc(n.title)}</h1>${n.blocks.map(b=>`<div class="card"><h3>${esc(b.h)}</h3><p style="white-space:pre-wrap">${md(b.p)}</p>${(b.ex||[]).map(e=>`<p>▸ ${esc(e[0])}<br><span class="mut">${esc(e[1])}</span></p>`).join('')}</div>`).join('')}${n.src?`<p class="mut">Tham khảo: <a href="${esc(n.src[1])}" target="_blank" rel="noopener">${esc(n.src[0])}</a></p>`:''}<p><button class="pri" onclick="noteQuiz()">Làm bài ${n.quiz.length} câu</button></p>`};
+  return `<h1>${esc(n.title)}</h1>${n.blocks.map(b=>`<div class="card"><h3>${esc(b.h)}</h3><p style="white-space:pre-wrap">${md(b.p)}</p>${(b.ex||[]).map(e=>`<p>▸ ${esc(e[0])}<br><span class="mut">${esc(e[1])}</span></p>`).join('')}</div>`).join('')}${n.src?`<p class="mut">Tham khảo: <a href="${esc(n.src[1])}" target="_blank" rel="noopener">${esc(n.src[0])}</a></p>`:''}${n.vids?`<p class="mut">Video liên quan: ${n.vids.map((v,i)=>`<a href="https://www.facebook.com/watch/?v=${v}" target="_blank" rel="noopener">[${i+1}]</a>`).join(' ')}</p>`:''}<p><button class="pri" onclick="noteQuiz()">Làm bài ${n.quiz.length} câu</button></p>`};
 function noteQuiz(){const n=N.find(x=>x.id===arg.id);quiz(n.title,shuffle(noteItems(n)),arg.task,{noTimer:true})}
 
 /* ---------- ngữ pháp ---------- */
